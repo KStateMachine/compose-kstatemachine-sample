@@ -7,7 +7,7 @@ android-targetSdk = "37"
 androidx-activityCompose = "1.13.0"
 androidx-lifecycle = "2.11.0"
 compose-plugin = "1.12.2"
-compose-material3 = "1.9.0"
+compose-material3 = "1.13.0"
 kotlin = "2.4.21"
 kstatemachine = "0.38.1"
 
