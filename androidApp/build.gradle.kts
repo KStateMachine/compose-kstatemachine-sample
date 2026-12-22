@@ -7,7 +7,11 @@ plugins {
 
 android {
     namespace = "com.github.nsk90.composesample"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdk {
+        version = release(libs.versions.android.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+        }
+    }
 
     defaultConfig {
         applicationId = "com.github.nsk90.composesample"
