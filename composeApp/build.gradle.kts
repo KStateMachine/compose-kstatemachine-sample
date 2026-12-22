@@ -32,6 +32,8 @@ kotlin {
         }
     }
 
+    jvm("desktop")
+
     sourceSets {
         commonMain.dependencies {
             implementation(libs.kstatemachine)
@@ -46,5 +48,15 @@ kotlin {
             implementation(libs.androidx.lifecycle.viewmodel.compose)
             implementation(libs.androidx.lifecycle.runtime.compose)
         }
+        getByName("desktopMain").dependencies {
+            implementation(libs.kotlinx.coroutines.swing) // Dispatchers.Main for viewModelScope
+            implementation(libs.kstatemachine.inspector)
+        }
+    }
+}
+
+compose.desktop {
+    application {
+        mainClass = "com.github.nsk90.composesample.MainKt"
     }
 }

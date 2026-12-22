@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-A Kotlin Multiplatform (Android + iOS) sample app demonstrating [KStateMachine](https://github.com/kstatemachine/kstatemachine) in a Compose UI context. It simulates a 2D hero character with states (Standing, Jumping, Ducking, AirAttacking, Shooting) controlled via on-screen buttons.
+A Kotlin Multiplatform (Android + iOS + Desktop JVM) sample app demonstrating [KStateMachine](https://github.com/kstatemachine/kstatemachine) in a Compose UI context. It simulates a 2D hero character with states (Standing, Jumping, Ducking, AirAttacking, Shooting) controlled via on-screen buttons.
 
 ## Build Commands
 
@@ -14,6 +14,9 @@ A Kotlin Multiplatform (Android + iOS) sample app demonstrating [KStateMachine](
 
 # Android debug APK
 ./gradlew :androidApp:assembleDebug
+
+# Desktop (JVM) app on the host
+./gradlew :composeApp:run
 ```
 
 iOS builds require Xcode — open `iosApp/iosApp.xcodeproj` or use `./gradlew :composeApp:linkDebugFrameworkIosSimulatorArm64`.
@@ -24,7 +27,7 @@ The app uses **MVI** with **KStateMachine** for state logic and the multiplatfor
 
 ### Modules
 
-- **`:composeApp`** — KMP shared module (Android + iOS) with all app logic and UI. Uses AGP 9's `com.android.kotlin.multiplatform.library` plugin (`kotlin { android { } }` block, no legacy `android { }`). `androidResources { enable = true }` is required, otherwise Compose resources (`Res.drawable.*`) are not packaged into the APK. Produces the `ComposeApp` iOS framework.
+- **`:composeApp`** — KMP shared module (Android + iOS + Desktop) with all app logic and UI. Uses AGP 9's `com.android.kotlin.multiplatform.library` plugin (`kotlin { android { } }` block, no legacy `android { }`). `androidResources { enable = true }` is required, otherwise Compose resources (`Res.drawable.*`) are not packaged into the APK. Produces the `ComposeApp` iOS framework. Also has a `jvm("desktop")` target whose launcher (`compose.desktop { application { } }`, entry point `desktopMain/.../main.kt`) lives in this module; the AGP 9 split doesn't apply to it. `desktopMain` needs `kotlinx-coroutines-swing`, otherwise `viewModelScope` crashes with a missing Main dispatcher.
 - **`:androidApp`** — thin `com.android.application` module (`MainActivity`, manifest, launcher icons). Uses AGP 9 built-in Kotlin, so the `kotlin-android` plugin is not applied. AGP 9 forbids applying KMP and `com.android.application` in one module, which is why this split exists.
 
 ### Data flow
@@ -56,6 +59,8 @@ UI (StickManGameScreen)
 - **`App.kt`** — Root `@Composable`: Material 3 theme around `StickManGameScreen`.
 
 - **`MainActivity.kt`** (`androidApp`) — enables edge-to-edge and sets `App()` as content.
+
+- **`main.kt`** (`composeApp/src/desktopMain`) — desktop entry point: opens a `Window` with `App()` and passes a tracer from `KStateMachineInspector` (host `127.0.0.1`) so the machine shows in the IDE plugin's Live tab.
 
 ### KStateMachine usage pattern
 
