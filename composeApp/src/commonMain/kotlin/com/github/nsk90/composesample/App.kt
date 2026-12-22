@@ -7,6 +7,8 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
+import ru.nsk.kstatemachine.annotation.ExperimentalKStateMachineApi
+import ru.nsk.kstatemachine.trace.Tracer
 
 
 private val LightColors = lightColorScheme(
@@ -24,10 +26,12 @@ private val DarkColors = darkColorScheme(
     background = Color(0xFF121212),
 )
 
+/** @param newTracer creates a tracer for the hero machine, see [StickManGameViewModel] */
+@OptIn(ExperimentalKStateMachineApi::class)
 @Composable
 @Preview
-fun App() {
+fun App(newTracer: () -> Tracer? = { null }) {
     MaterialTheme(colorScheme = if (isSystemInDarkTheme()) DarkColors else LightColors) {
-        StickManGameScreen()
+        StickManGameScreen(newTracer)
     }
 }

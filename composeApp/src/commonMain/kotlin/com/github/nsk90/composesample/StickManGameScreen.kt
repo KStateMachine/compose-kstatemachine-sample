@@ -21,6 +21,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import ru.nsk.kstatemachine.annotation.ExperimentalKStateMachineApi
+import ru.nsk.kstatemachine.trace.Tracer
 import com.github.nsk90.composesample.ControlEvent.*
 import com.github.nsk90.composesample.HeroState.*
 import kstatemachine_compose_sample.composeapp.generated.resources.*
@@ -42,8 +44,12 @@ private fun heroDrawable(states: List<HeroState>): DrawableResource = when {
     else                            -> Res.drawable.standing
 }
 
+@OptIn(ExperimentalKStateMachineApi::class)
 @Composable
-fun StickManGameScreen(viewModel: StickManGameViewModel = viewModel { StickManGameViewModel() }) {
+fun StickManGameScreen(
+    newTracer: () -> Tracer? = { null },
+    viewModel: StickManGameViewModel = viewModel { StickManGameViewModel(newTracer()) },
+) {
     val uiState by viewModel.model.stateFlow.collectAsStateWithLifecycle()
     val logEntries = remember { mutableStateListOf<LogEntry>() }
     val heroDrawableRes = remember(uiState.activeStates) { heroDrawable(uiState.activeStates) }

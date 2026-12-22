@@ -16,6 +16,7 @@ import com.github.nsk90.composesample.HeroState.NotShooting
 import com.github.nsk90.composesample.HeroState.Shooting
 import com.github.nsk90.composesample.HeroState.Standing
 import kotlinx.coroutines.launch
+import ru.nsk.kstatemachine.annotation.ExperimentalKStateMachineApi
 import ru.nsk.kstatemachine.state.ChildMode
 import ru.nsk.kstatemachine.state.addInitialState
 import ru.nsk.kstatemachine.state.addState
@@ -30,9 +31,12 @@ import ru.nsk.kstatemachine.statemachine.createStateMachineBlocking
 import ru.nsk.kstatemachine.statemachine.onStateEntry
 import ru.nsk.kstatemachine.statemachine.onTransitionComplete
 import ru.nsk.kstatemachine.statemachine.onTransitionTriggered
+import ru.nsk.kstatemachine.trace.Tracer
 import ru.nsk.kstatemachine.transition.onTriggered
 
-class StickManGameViewModel : ViewModel(), MviModelHost<ModelData, ModelEffect> {
+/** @param tracer receives a trace of the machine, for example to show it live in the IDE (debug builds) */
+@OptIn(ExperimentalKStateMachineApi::class)
+class StickManGameViewModel(tracer: Tracer? = null) : ViewModel(), MviModelHost<ModelData, ModelEffect> {
     override val model = MviModel<ModelData, ModelEffect>(
         viewModelScope, ModelData(
             INITIAL_AMMO, listOf(Standing)
@@ -43,7 +47,10 @@ class StickManGameViewModel : ViewModel(), MviModelHost<ModelData, ModelEffect> 
         viewModelScope,
         "Hero",
         ChildMode.PARALLEL,
-        creationArguments = buildCreationArguments { doNotThrowOnMultipleTransitionsMatch = true }
+        creationArguments = buildCreationArguments {
+            doNotThrowOnMultipleTransitionsMatch = true
+            this.tracer = tracer
+        }
     ) {
         state("Movement") {
 

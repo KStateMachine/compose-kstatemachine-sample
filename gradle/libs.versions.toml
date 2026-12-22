@@ -15,6 +15,7 @@ kstatemachine = "0.41.0"
 [libraries]
 kstatemachine = { module = "io.github.nsk90:kstatemachine", version.ref = "kstatemachine" }
 kstatemachine-coroutines = { module = "io.github.nsk90:kstatemachine-coroutines", version.ref = "kstatemachine" }
+kstatemachine-inspector = { module = "io.github.nsk90:kstatemachine-inspector", version.ref = "kstatemachine" }
 
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-plugin" }
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-plugin" }

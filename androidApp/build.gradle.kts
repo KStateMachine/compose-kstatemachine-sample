@@ -42,6 +42,8 @@ kotlin {
 
 dependencies {
     implementation(projects.composeApp)
+    implementation(libs.kstatemachine)
+    debugImplementation(libs.kstatemachine.inspector)
     implementation(libs.androidx.activity.compose)
     implementation(libs.compose.ui.tooling.preview)
     debugImplementation(libs.compose.ui.tooling)
