@@ -9,7 +9,7 @@ hero character**
 ---
 
 [![Build](https://github.com/KStateMachine/compose-kstatemachine-sample/workflows/Build%20and%20test%20with%20Gradle/badge.svg)](https://github.com/KStateMachine/compose-kstatemachine-sample/actions)
-[![Multiplatform](https://img.shields.io/badge/multiplatform-android%20%7C%20ios-brightgreen)](https://kotlinlang.org/docs/multiplatform.html)
+[![Multiplatform](https://img.shields.io/badge/multiplatform-android%20%7C%20ios%20%7C%20desktop-brightgreen)](https://kotlinlang.org/docs/multiplatform.html)
 [![KStateMachine](https://img.shields.io/badge/powered%20by-KStateMachine-blueviolet)](https://github.com/kstatemachine/kstatemachine)
 
 ---
@@ -106,6 +106,13 @@ UI (StickManGameScreen)
 
 ```bash
 ./gradlew :composeApp:linkDebugFrameworkIosSimulatorArm64
+```
+
+**Desktop (JVM)** — runs on the host, no emulator needed. Streams the machine to the KStateMachine IDE plugin
+(Live tab) on `127.0.0.1`:
+
+```bash
+./gradlew :composeApp:run
 ```
 
 **All targets**
